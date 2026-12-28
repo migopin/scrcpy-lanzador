@@ -1,6 +1,6 @@
 # ============================================================
 # Modulo 40 - GUI: ventana principal (solo layout)
-# Crea $tt, $lblAyuda, selector $cbTema, $form, $lblEstado, $tabs, $tp1, $tp2, lista de
+# Crea $tt, $lblAyuda, selector $cbTema, boton $btnApoyo, $form, $lblEstado, $tabs, $tp1, $tp2, lista de
 # dispositivos ($lv, botones, $chkAuto), reporte ($txtReporte), caja de
 # comando ($txtCmd) y botones principales. Sin logica: eventos en 70.
 # ============================================================
@@ -143,9 +143,20 @@ $form.Controls.Add($btnCopiar)
 $btnLogs = New-Button 'Abrir carpeta de logs' 345 594 130 40
 $form.Controls.Add($btnLogs)
 
-$btnCerrar = New-Button 'Cerrar' 605 594 90 40
+$btnCerrar = New-Button 'Cerrar' 625 594 70 40
 $form.Controls.Add($btnCerrar)
 
-# Selector de tema (fila inferior, visible en todas las pestanas). Handler en 70; colores en 53.
-$cbTema = New-Combo (Get-TemaNombres) 0 485 601 113
+# Selector de tema y boton icono de apoyo (fila inferior, visible en todas las pestanas). Handlers en 70; colores en 53.
+$cbTema = New-Combo (Get-TemaNombres) 0 480 601 112
 $form.Controls.Add($cbTema)
+
+$script:UrlApoyo = 'https://github.com/migopin/scrcpy-lanzador#support--apoyo'
+$btnApoyo = New-Button ([string][char]0x2665) 596 600 24 24
+$btnApoyo.Font = New-Object System.Drawing.Font('Segoe UI Symbol', 11)
+$btnApoyo.FlatStyle = 'Flat'
+$btnApoyo.FlatAppearance.BorderSize = 0
+$btnApoyo.Cursor = [System.Windows.Forms.Cursors]::Hand
+$btnApoyo.Padding = New-Object System.Windows.Forms.Padding(0)
+$btnApoyo.AccessibleName = 'Apoyar el proyecto'
+$tt.SetToolTip($btnApoyo, 'Apoyar el proyecto (opcional): GitHub Sponsors, Ko-fi, Bre-B')
+$form.Controls.Add($btnApoyo)

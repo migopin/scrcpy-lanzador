@@ -39,6 +39,15 @@ Check 'Contraste: el acento (barra de progreso) se distingue del panel (>= 3:1)'
     foreach ($n in Get-TemaNombres) { $p = Get-TemaPaleta $n; if ((Get-Contraste $p.Acento $p.Panel) -lt 3) { $ok = $false } }
     $ok
 }
+Check 'Contraste: el acento (boton de apoyo) se lee bien sobre el fondo (>= 4,5:1)' {
+    $ok = $true
+    foreach ($n in Get-TemaNombres) {
+        $p = Get-TemaPaleta $n
+        $c = Get-Contraste $p.Acento $p.Fondo
+        if ($c -lt 4.5) { $ok = $false; Write-Host ('  bajo: ' + $n + ' Acento/Fondo = ' + [math]::Round($c, 2)) }
+    }
+    $ok
+}
 Check 'Temas oscuros: Oscuro y Oscuro comodo tienen fondos de distinto tono (no son el mismo gris)' {
     $a = (Get-TemaPaleta 'Oscuro').Fondo; $b = (Get-TemaPaleta 'Oscuro comodo').Fondo
     $dif = [math]::Abs([Convert]::ToInt32($a.Substring(4, 2), 16) - [Convert]::ToInt32($a.Substring(0, 2), 16)) -

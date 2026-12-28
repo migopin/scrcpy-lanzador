@@ -71,6 +71,13 @@ function Set-TemaEspeciales([string]$tema) {
     foreach ($l in @($lblAyuda, $lblAyudaCam, $lblPerfilEstado)) {
         if ($l) { $l.BackColor = Get-ColorTema 'Ayuda' $tema; $l.ForeColor = Get-ColorTema 'AyudaTxt' $tema }
     }
+    if ($btnApoyo) {
+        $btnApoyo.FlatStyle = 'Flat'
+        $btnApoyo.FlatAppearance.BorderSize = 0
+        $btnApoyo.BackColor = Get-ColorTema 'Fondo' $tema
+        $btnApoyo.ForeColor = Get-ColorTema 'Acento' $tema
+        $btnApoyo.FlatAppearance.MouseOverBackColor = Get-ColorTema 'Boton' $tema
+    }
     Set-EstadoColor $script:EstadoTipo
 }
 

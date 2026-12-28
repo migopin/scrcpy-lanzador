@@ -19,6 +19,10 @@ $cbCamSize.Add_SelectedIndexChanged({ Update-Cmd })
 $cbCamFps.Add_SelectedIndexChanged({ Update-Cmd })
 # Tema: aplica al instante y guarda; durante Load-Ajustes solo lo aplica 90.
 $cbTema.Add_SelectedIndexChanged({ if (-not $script:Cargando) { Apply-Tema ([string]$cbTema.SelectedItem); Save-Ajustes } })
+$btnApoyo.Add_Click({
+    try { Start-Process -FilePath $script:UrlApoyo }
+    catch { Set-Estado ('No se pudo abrir la pagina de apoyo: ' + $_.Exception.Message) 'err' }
+})
 $txtExtra.Add_TextChanged({ Update-Cmd })
 $lv.Add_SelectedIndexChanged({ if (-not $script:Llenando) { Update-Botones; Update-Cmd } })
 
